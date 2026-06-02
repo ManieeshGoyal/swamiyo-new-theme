@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import { Highlights, About, Includes } from "@/components/AboutSections";
 import Schedule from "@/components/Schedule";
+import OfflineDikshaSection from "@/components/MantraDiksha";
 import {
   AboutSwami,
   Venue,
@@ -24,6 +25,7 @@ const Landing = () => {
       <Includes />
       <Schedule />
       <AboutSwami />
+      <OfflineDikshaSection />
       <Venue />
       <Registration />
       <FAQ />
