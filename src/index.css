@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --ivory: #FFFDF7;
+    --cream: #F9F4EB;
+    --stone-ink: #2D2422;
+    --stone-soft: #5C4D49;
+    --saffron: #D95C14;
+    --saffron-deep: #C85507;
+    --maroon: #731712;
+    --maroon-soft: #8B1E15;
+    --gold-light: #E8D8A6;
+    --gold: #C5A059;
+    --gold-dark: #9E7B36;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--ivory);
+    color: var(--stone-ink);
+    font-family: 'Inter', 'Mukta', system-ui, sans-serif;
+    font-feature-settings: "ss01", "ss02";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+        radial-gradient(circle at 10% 10%, rgba(197, 160, 89, 0.06) 0%, transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(217, 92, 20, 0.05) 0%, transparent 40%);
+    background-attachment: fixed;
+}
+
+.font-english-serif {
+    font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.005em;
+    font-feature-settings: "ss01", "ss03";
+}
+
+.font-english-display {
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+    letter-spacing: -0.02em;
+}
+
+.font-hindi {
+    font-family: 'Noto Serif Devanagari', serif;
+}
+
+.font-hindi-display {
+    font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
+}
+
+.font-body {
+    font-family: 'Manrope', 'Mukta', sans-serif;
+}
+
+.font-body-hindi {
+    font-family: 'Mukta', 'Noto Serif Devanagari', sans-serif;
+}
+
+/* Sacred decorative divider */
+.sacred-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--gold-dark);
+}
+
+.sacred-divider::before,
+.sacred-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    max-width: 120px;
+    background: linear-gradient(to right, transparent, var(--gold) 50%, transparent);
+}
+
+/* Diya flicker animation */
+@keyframes flicker {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px rgba(217, 92, 20, 0.55)); transform: scale(1); }
+    25% { opacity: 0.85; filter: drop-shadow(0 0 12px rgba(217, 92, 20, 0.75)); transform: scale(1.04); }
+    50% { opacity: 0.95; filter: drop-shadow(0 0 6px rgba(217, 92, 20, 0.5)); transform: scale(0.98); }
+    75% { opacity: 0.9; filter: drop-shadow(0 0 14px rgba(217, 92, 20, 0.8)); transform: scale(1.02); }
+}
+
+.diya-flicker {
+    animation: flicker 3.2s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+
+/* Gold nav underline */
+.nav-link {
+    position: relative;
+    padding-bottom: 4px;
+}
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background: linear-gradient(to right, var(--gold-dark), var(--gold), var(--gold-dark));
+    transition: all 0.35s ease;
+    transform: translateX(-50%);
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* CTA primary */
+.btn-saffron {
+    background: linear-gradient(135deg, #C85507 0%, #8B1E15 100%);
+    color: #FFFDF7;
+    border: 1px solid #9E7B36;
+    box-shadow: 0 4px 14px rgba(139, 30, 21, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+}
+.btn-saffron:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 0 18px rgba(197, 160, 89, 0.45), 0 6px 20px rgba(139, 30, 21, 0.3);
+}
+
+.btn-outline-gold {
+    background: transparent;
+    color: var(--maroon);
+    border: 1px solid var(--gold);
+    transition: all 0.3s ease;
+}
+.btn-outline-gold:hover {
+    background: var(--cream);
+    border-color: var(--gold-dark);
+    color: var(--maroon-soft);
+}
+
+/* Mandala watermark */
+.mandala-bg {
+    background-image: radial-gradient(circle at center,
+        rgba(197, 160, 89, 0.15) 0%,
+        rgba(197, 160, 89, 0.05) 30%,
+        transparent 70%);
+}
+
+/* Timeline */
+.timeline-node {
+    background: radial-gradient(circle, var(--saffron) 0%, var(--maroon) 70%);
+    box-shadow: 0 0 0 4px var(--ivory), 0 0 0 5px var(--gold), 0 0 14px rgba(217, 92, 20, 0.4);
+}
+
+/* Devanagari heading text shadow for that sacred glow */
+.sacred-text-shadow {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 12px rgba(139, 30, 21, 0.15);
+}
+
+/* Selection */
+::selection {
+    background: rgba(217, 92, 20, 0.25);
+    color: var(--maroon);
+}
+
+/* Scroll reveal helper */
+.reveal-init {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@layer base {
+    :root {
+        --background: 39 67% 98%;
+        --foreground: 14 14% 15%;
+        --card: 39 50% 95%;
+        --card-foreground: 14 14% 15%;
+        --popover: 39 67% 98%;
+        --popover-foreground: 14 14% 15%;
+        --primary: 4 73% 26%;
+        --primary-foreground: 39 67% 98%;
+        --secondary: 39 50% 95%;
+        --secondary-foreground: 14 14% 15%;
+        --muted: 39 30% 92%;
+        --muted-foreground: 12 12% 33%;
+        --accent: 40 51% 56%;
+        --accent-foreground: 14 14% 15%;
+        --destructive: 4 73% 26%;
+        --destructive-foreground: 39 67% 98%;
+        --border: 40 35% 80%;
+        --input: 40 35% 80%;
+        --ring: 40 51% 56%;
+        --radius: 0.5rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}
