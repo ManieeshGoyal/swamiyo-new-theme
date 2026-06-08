@@ -239,16 +239,26 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.75 }}
             className="mt-9 flex flex-wrap gap-3"
           >
-            <a
-              href={CASHFREE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="hero-register-button"
-              className="btn-saffron font-english-serif uppercase tracking-[0.18em] text-[13px] px-7 py-3.5 rounded-full inline-flex items-center gap-2 font-medium"
-            >
-              <Flame size={15} className="diya-flicker" />
-              Register Now · अभी पंजीकरण करें
-            </a>
+            <div className="flex gap-1">
+              <a
+                href="#"
+                className="hidden md:inline-flex items-center gap-2 bg-gray-700/40 text-black cursor-not-allowed font-english-serif text-sm uppercase tracking-[0.18em] px-5 py-2.5 rounded-full border border-gray-600"
+              >
+                <OmSymbol size={16} />
+                AC Rooms • Sold Out
+              </a>
+
+              <a
+                href={CASHFREE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="navbar-register-button"
+                className="hidden md:inline-flex items-center gap-2 btn-saffron font-english-serif text-sm uppercase tracking-[0.18em] px-6 py-2.5 rounded-full animate-pulse"
+              >
+                <OmSymbol size={16} />
+                Reserve Non-AC Stay
+              </a>
+            </div>
             <a
               href="#schedule"
               data-testid="hero-schedule-button"

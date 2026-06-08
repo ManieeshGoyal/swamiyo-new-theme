@@ -5,12 +5,12 @@ import { OmSymbol } from "@/components/Ornaments";
 import { CASHFREE_URL, IMAGES } from "@/content";
 
 const NAV = [
-  { id: "about", en: "About"},
+  { id: "about", en: "About" },
   { id: "includes", en: "Includes" },
   { id: "schedule", en: "Schedule" },
-  { id: "swami", en: "Swami Yo"},
-  { id: "venue", en: "Venue"},
-  { id: "faq", en: "FAQ"},
+  { id: "swami", en: "Swami Yo" },
+  { id: "venue", en: "Venue" },
+  { id: "faq", en: "FAQ" },
   { id: "contact", en: "Contact" },
 ];
 
@@ -72,16 +72,26 @@ const Navbar = () => {
         </ul>
 
         {/* CTA */}
-        <a
-          href={CASHFREE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-testid="navbar-register-button"
-          className="hidden md:inline-flex items-center gap-2 btn-saffron font-english-serif text-sm uppercase tracking-[0.18em] px-5 py-2.5 rounded-full"
-        >
-          <OmSymbol size={16} />
-          Register
-        </a>
+        <div className="flex gap-1">
+          <a
+            href="#"
+            className="hidden md:inline-flex items-center gap-2 bg-gray-700/40 text-black cursor-not-allowed font-english-serif text-sm uppercase tracking-[0.18em] px-5 py-2.5 rounded-full border border-gray-600"
+          >
+            <OmSymbol size={16} />
+            AC Rooms • Sold Out
+          </a>
+
+          <a
+            href={CASHFREE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="navbar-register-button"
+            className="hidden md:inline-flex items-center gap-2 btn-saffron font-english-serif text-sm uppercase tracking-[0.18em] px-6 py-2.5 rounded-full animate-pulse"
+          >
+            <OmSymbol size={16} />
+            Reserve Non-AC Stay
+          </a>
+        </div>
 
         {/* Mobile Toggle */}
         <button
@@ -127,7 +137,7 @@ const Navbar = () => {
                 data-testid="mobile-register-button"
                 className="inline-flex items-center gap-2 btn-saffron font-english-serif uppercase tracking-[0.18em] text-sm px-5 py-2.5 rounded-full mt-2"
               >
-                <OmSymbol size={16} /> Register / पंजीकरण
+                <OmSymbol size={16} /> Register / पंजीकरण.
               </a>
             </li>
           </ul>
