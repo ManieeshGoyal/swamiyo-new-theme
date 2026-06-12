@@ -247,8 +247,14 @@ const Hero = () => {
                 <OmSymbol size={16} />
                 AC Rooms • Sold Out
               </a>
-
-              <a
+                 <a
+                href="#"
+                className="hidden md:inline-flex items-center gap-2 bg-gray-700/40 text-black cursor-not-allowed font-english-serif text-sm uppercase tracking-[0.18em] px-5 py-2.5 rounded-full border border-gray-600"
+              >
+                <OmSymbol size={16} />
+               NON-AC Rooms • Sold Out
+              </a>
+              {/* <a
                 href={CASHFREE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -257,7 +263,7 @@ const Hero = () => {
               >
                 <OmSymbol size={16} />
                 Reserve Non-AC Stay
-              </a>
+              </a> */}
             </div>
             <a
               href="#schedule"

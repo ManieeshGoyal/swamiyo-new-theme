@@ -222,7 +222,7 @@ export const Registration = () => (
         </span>
       </p>
 
-      <a
+      {/* <a
         href={CASHFREE_URL}
         target="_blank"
         rel="noopener noreferrer"
@@ -231,7 +231,15 @@ export const Registration = () => (
       >
         <OmSymbol size={18} />
         Register & Contribute · पंजीकरण एवं योगदान करें
-      </a>
+      </a> */}
+
+        <a
+                  href="#"
+                  className="hidden md:inline-flex items-center gap-2 bg-gray-700/40 text-black cursor-not-allowed font-english-serif text-sm uppercase tracking-[0.18em] px-5 py-2.5 rounded-full border border-gray-600"
+                >
+                  <OmSymbol size={16} />
+                  NON-AC Rooms • Sold Out
+                </a>
 
       <div
         data-testid="registration-urgency"
